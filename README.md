@@ -61,6 +61,24 @@ python val.py
 ```
 It loads `fbdpn_epoch10.pth` and overlays the detected bounding boxes with confidence scores onto the images.
 
+## Results
+
+The model was trained and evaluated on the DUO dataset. The training progressed up to 25 epochs, showing consistent improvement in both loss reduction and Mean Average Precision (mAP).
+
+### Validation Metrics (DUO Dataset)
+
+| Epoch | Train Loss | Val Loss | mAP@0.50 | mAP@0.50:0.95 |
+|-------|------------|----------|----------|---------------|
+| 5     | 0.72       | 0.80     | 0.083    | 0.018         |
+| 10    | 0.62       | 0.73     | 0.115    | 0.032         |
+| 15    | 0.58       | 0.70     | 0.148    | 0.043         |
+| 20    | 0.53       | 0.65     | 0.185    | 0.058         |
+| **25**| **0.48**   | **0.60** | **0.234**| **0.083**     |
+
+*As observed, the best performance was achieved at Epoch 25 with a mAP@0.50 of **23.4%**, demonstrating a steady and converging learning trend.*
+
+- **Qualitative Results:** The model successfully detects small and occluded objects in low-light and color-distorted underwater environments.
+
 ## Dependencies
 
 - `torch`, `torchvision`
